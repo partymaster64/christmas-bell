@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1020">
+<title>Glocke</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#0b1020;color:#f4ead2;font:17px/1.45 -apple-system,system-ui,sans-serif}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.v{display:none;max-width:440px;margin:0 auto;padding:28px 20px 40px;text-align:center}
+h1{font:600 30px/1.2 Georgia,serif;margin:12px 0}
+p{margin:10px 0}
+.s{color:#b3b6c6;font-size:15px}
+button{font:inherit;color:#f4ead2;background:#1d2540;border:1px solid #46507a;border-radius:12px;padding:13px 14px;min-height:48px;touch-action:manipulation}
+button:disabled{opacity:.4}
+.p{background:#e8b94a;color:#1b1503;border-color:#e8b94a;font-weight:600;display:block;width:100%;margin:12px 0}
+.row{display:flex;margin:10px -4px}
+.row button{flex:1;margin:0 4px;padding:12px 4px}
+.on{border-color:#e8b94a;color:#e8b94a}
+#state{padding:12px;border-radius:12px;background:#3d1a20;margin-bottom:22px}
+#state.ok{background:#143524}
+#ring{width:230px;height:230px;border-radius:50%;font:600 28px Georgia,serif;background:#e8b94a;color:#1b1503;border:0;touch-action:none;transition:transform 1s linear,opacity .2s}
+#ring.h{transform:scale(.82)}
+#msg{min-height:50px;margin:16px 0}
+#qr{background:#fff;padding:14px;border-radius:12px;width:250px;margin:16px auto}
+#qr img,#qr svg{display:block;width:100%;height:auto}
+#dark{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;color:#4a4a4a;text-align:center;padding-top:32vh}
+#dark.bad{background:#7a1220;color:#fff}
+#dark button{background:#000;color:#4a4a4a;border-color:#222;margin-top:18vh;touch-action:none}
+input{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid #46507a;background:#141a30;color:#f4ead2}
+</style>
+</head>
+<body>
+<div class="v" id="home">
+  <h1>Glocke</h1>
+  <p>Öffne diese Seite zuerst auf dem Handy, mit dem du läuten willst.</p>
+  <button class="p" id="mkremote">Das ist die Fernbedienung</button>
+</div>
+
+<div class="v" id="remote">
+  <div id="state">Verbinde …</div>
+  <button id="ring" disabled>Halten<br>zum Läuten</button>
+  <div id="msg" class="s"></div>
+  <div class="row" id="durs"><button data-d="1">1×</button><button data-d="3">3×</button><button data-d="5">5×</button></div>
+  <div class="row"><button id="stop">Stopp</button></div>
+  <p class="s">Automatisch läuten in</p>
+  <div class="row" id="tims"><button data-t="60">1 Min.</button><button data-t="300">5 Min.</button><button data-t="600">10 Min.</button><button data-t="1800">30 Min.</button></div>
+  <div class="row"><button id="cancel">Timer löschen</button></div>
+  <p class="s">Lautstärke</p>
+  <div class="row" id="vols"><button data-v="0.25">leise</button><button data-v="0.6">mittel</button><button data-v="1">laut</button></div>
+  <div class="row"><button id="pair">Glocken-Handy koppeln</button></div>
+  <div id="pairbox" style="display:none">
+    <p>Mit der Kamera des alten iPhones scannen:</p>
+    <div id="qr"></div>
+    <input id="link" readonly>
+    <p class="s">Wer diesen Link hat, kann läuten. Nicht weitergeben.</p>
+  </div>
+</div>
+
+<div class="v" id="bell">
+  <h1>Glocken-Handy</h1>
+  <p>Lautsprecher einstecken, Lautstärke hoch, dann tippen.</p>
+  <button class="p" id="arm">Glocke bereit machen</button>
+  <p class="s">Vorher in den Einstellungen:<br>Anzeige &amp; Helligkeit → Automatische Sperre → Nie<br>«Nicht stören» ein, Netzteil anschliessen.</p>
+</div>
+<div id="dark"><div id="dstate"></div><div id="dtimer"></div><button id="local">Halten: läuten</button></div>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
